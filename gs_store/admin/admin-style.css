@@ -1,0 +1,167 @@
+:root {
+    --cyber-bg: #0b0f19;
+    --cyber-card: #151f32;
+    --cyber-input: #1c2a42;
+    --neon-cyan: #00f2fe;
+    --neon-purple: #9d4edd;
+    --neon-green: #39ff14;
+    --neon-red: #ff3838;
+    --neon-amber: #ff9f43;
+    --text-muted: #8a99ad;
+}
+
+body {
+    background-color: var(--cyber-bg);
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Top Cyber Navbar */
+.cyber-navbar {
+    background-color: var(--cyber-card);
+    border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+}
+.brand-logo {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* Forms & Cards Style */
+.card-cyber {
+    background-color: var(--cyber-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+.card-cyber-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 242, 254, 0.4);
+    box-shadow: 0 5px 20px rgba(0, 242, 254, 0.1);
+}
+.card-header-cyber {
+    border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+    padding-bottom: 15px;
+}
+
+/* Form Controls */
+.form-label {
+    font-family: monospace;
+    color: var(--neon-cyan);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+.form-control, .form-select {
+    background-color: var(--cyber-input) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: all 0.25s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.3) !important;
+    outline: none;
+}
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Widget Border Colors */
+.icon-shape {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+.border-cyan { border-left: 4px solid var(--neon-cyan) !important; }
+.border-purple { border-left: 4px solid var(--neon-purple) !important; }
+.border-green { border-left: 4px solid var(--neon-green) !important; }
+.border-red { border-left: 4px solid var(--neon-red) !important; }
+
+/* Tables Custom Style */
+.table-cyber {
+    color: #ffffff;
+    margin-bottom: 0;
+}
+.table-cyber thead th {
+    background-color: rgba(255,255,255,0.02) !important;
+    color: var(--neon-cyan);
+    font-family: monospace;
+    border-bottom: 2px solid rgba(0,242,254,0.2);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 12px;
+}
+.table-cyber tbody td {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    vertical-align: middle;
+    padding: 12px;
+}
+.table-cyber tbody tr:hover td {
+    background-color: rgba(255,255,255,0.02) !important;
+}
+
+/* Badges & Code elements */
+.badge-cyber-success {
+    background-color: rgba(57, 255, 20, 0.1);
+    color: var(--neon-green);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+}
+.badge-cyber-danger {
+    background-color: rgba(255, 56, 56, 0.1);
+    color: var(--neon-red);
+    border: 1px solid rgba(255, 56, 56, 0.3);
+}
+.badge-cyber-warning {
+    background-color: rgba(255, 159, 67, 0.1);
+    color: var(--neon-amber);
+    border: 1px solid rgba(255, 159, 67, 0.3);
+}
+.code-cyber {
+    background-color: var(--cyber-input);
+    color: var(--neon-purple);
+    border: 1px solid rgba(157, 78, 221, 0.3);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* Buttons Styling */
+.nav-cyber-btn {
+    color: #fff;
+    font-family: monospace;
+    font-weight: bold;
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    background: transparent;
+    transition: all 0.2s;
+}
+.nav-cyber-btn:hover {
+    background: rgba(0, 242, 254, 0.1);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    border-color: var(--neon-cyan);
+}
+.btn-cyber-success {
+    background: linear-gradient(45deg, #00b894, #00f2fe);
+    color: #000;
+    font-weight: bold;
+    font-family: monospace;
+    border: none;
+    text-transform: uppercase;
+}
+.btn-cyber-success:hover {
+    box-shadow: 0 0 15px var(--neon-cyan);
+    color: #000;
+    opacity: 0.95;
+}

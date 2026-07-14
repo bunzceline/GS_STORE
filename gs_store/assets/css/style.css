@@ -1,0 +1,204 @@
+/* --- CONFIG THEME WARNA UTAMA GS STORE --- */
+:root {
+    --neon-cyan: #00e5ff;
+    --neon-blue: #1200ff;
+    --bg-gradient: linear-gradient(135deg, #1200ff 0%, #00e5ff 100%);
+    --bg-dark-panel: #0a061e;
+    --text-white: #ffffff;
+    --text-dark: #1f2226;
+}
+
+/* --- PERBAIKAN LATAR BELAKANG GLOBAL --- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* 1. KUNCI TOTAL: Kita pakai gradasi tajam di tinggi 450px.
+       - Dari 0px sampai 450px: Gambar pola asli kelihatan utuh di bagian atas.
+       - Tepat di 450px (pas di bawah spanduk hero): Langsung dipotong bersih jadi warna #f4f6f9.
+       - Dari 451px ke bawah sampai footer: Dijamin abu-abu polos, tidak akan bocor lagi! */
+    background-image: 
+        linear-gradient(to bottom, 
+            rgba(244, 246, 249, 0) 0px, 
+            rgba(244, 246, 249, 0) 400px, 
+            #f4f6f9 450px, 
+            #f4f6f9 100%
+        ), 
+        url('../images/bg-pattern.png') !important;
+    
+    background-color: #f4f6f9 !important; 
+    
+    /* 2. STYLE ALA G2A BANNER ATAS */
+    background-repeat: no-repeat !important;   /* Hanya muncul 1 kali di atas, haram mengulang */
+    background-position: top center !important; /* Posisi melekat di paling atas tengah */
+    background-size: 100% 1000px !important;    /* KUNCI UKURAN: Lebar penuh kiri-kanan, tapi tingginya kita kunci maksimal 500px saja! */
+    background-attachment: scroll !important;   /* Bergulung natural, jadi kalau di-scroll ke bawah dia hilang */
+    
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1f2226 !important;
+}
+/* PERIKSA INI: Jika kontainer atau baris katalog di bawah spanduk masih berwarna putih solid, 
+   kita paksa mereka menjadi transparan agar pola di belakangnya tembus pandang.
+*/
+.container, .container-fluid, .row, .main-content {
+    background-color: transparent !important;
+}
+.container, .row, class-konten-utama-anda {
+    background-color: transparent !important;
+}
+
+.bg-white {
+    /* 1. Efek Dasar Kaca Frosted */
+    background: rgba(255, 255, 255, 0.55) !important; /* Putih transparan transparan */
+    backdrop-filter: blur(16px) !important;          /* Efek buram kaca tebal premium */
+    -webkit-backdrop-filter: blur(16px) !important;
+    
+    /* 2. Border Kaca Tipis & Elegan */
+    border: 1px solid rgba(255, 255, 255, 0.6) !important; 
+    border-radius: 16px !important; /* Membuat sudutnya melengkung halus modern */
+    
+    /* 3. Bayangan Ganda: Pendaran Biru Lembut (Luar) + Refleksi Cahaya Kaca (Dalam) */
+    box-shadow: 
+        0 15px 35px rgba(18, 0, 255, 0.05), 
+        inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+    
+    /* 4. Pengaman untuk aksen neon di sebelah kiri */
+    position: relative !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+}
+
+.bg-white::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 5px !important; /* Ketebalan bar neon */
+    background: linear-gradient(to bottom, #1200ff, #00e5ff) !important; /* Gradasi warna khas tokomu */
+}
+
+.bg-white:hover {
+    transform: translateY(-3px) !important; /* Angkat sedikit kotaknya */
+    box-shadow: 
+        0 20px 40px rgba(0, 229, 255, 0.12), 
+        inset 0 1px 2px rgba(255, 255, 255, 0.9) !important; /* Pendaran cyan-nya jadi lebih hidup */
+}
+/* --- NAVBAR CUSTOM --- */
+.custom-navbar {
+    /* Gunakan gradasi biru-cyan bawaan Anda tapi buat transparan (opacity 0.85) */
+    background: linear-gradient(135deg, rgba(18, 0, 255, 0.85) 0%, rgba(0, 242, 254, 0.85) 100%) !important;
+    backdrop-filter: blur(8px); /* Efek blur kaca premium agar teks menu tetap tajam */
+}
+.custom-navbar .navbar-brand {
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+.custom-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.custom-navbar .nav-link:hover, 
+.custom-navbar .nav-link.active {
+    color: var(--neon-cyan) !important;
+}
+
+/* --- HERO HERO BANNER --- */
+.hero-gradient {
+    background: var(--bg-gradient);
+    border: none;
+    position: relative;
+    box-shadow: 100px 20px 50px rgba(18, 0, 255, 0.2);
+}
+.hero-gradient::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+}
+
+/* --- CARD PRODUK (KONTRAS PUTIH) --- */
+.card-product {
+    background-color: #ffffff !important; 
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+.card-product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(18, 0, 255, 0.15);
+    border-color: var(--neon-cyan);
+}
+.product-price {
+    color: #1200ff;
+    font-weight: 700;
+}
+
+/* --- BADGES & BUTTONS --- */
+.bg-cyan-neon {
+    background-color: var(--neon-cyan);
+    color: #000000;
+    font-weight: bold;
+}
+.btn-cyber-primary {
+    background: var(--bg-gradient);
+    color: white;
+    border: none;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+.btn-cyber-primary:hover {
+    color: white;
+    opacity: 0.9;
+    box-shadow: 0 4px 12px rgba(0, 229, 255, 0.4);
+}
+.btn-cyber-dark {
+    background-color: var(--bg-dark-panel);
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    font-weight: 600;
+}
+.btn-cyber-dark:hover {
+    background: var(--bg-gradient);
+    color: white;
+    border-color: transparent;
+}
+/* 1. Fix ukuran gambar biar nggak gepeng & sama rata */
+
+
+/* 2. Batasi deskripsi biar maksimal 2 baris saja (sisanya jadi titik-titik) */
+/* --- FOOTER PROFESIONAL --- */
+.custom-footer {
+    /* Buat background aslinya transparan, agar langsung menggunakan pola body */
+    background: rgba(10, 6, 30, 0.05) !important; 
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    color: #1f2226 !important; /* Sesuaikan warna teks footer agar kontras dengan latar terang */
+}
+.custom-footer h5, .custom-footer h6, .custom-footer a {
+    color: #1f2226 !important;
+}
+.custom-footer p, .custom-footer li, .custom-footer span {
+    color: #1f2226 !important; /* Warna abu putih yang sangat bersih & nyaman dibaca */
+}
+.custom-footer a {
+    color: #1f2226 !important;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.custom-footer a:hover {
+    color: var(--neon-cyan) !important;
+    padding-left: 4px;
+}
+.footer-social-btn {
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan) !important;
+    transition: all 0.2s;
+}
+.footer-social-btn:hover {
+    background: var(--bg-gradient);
+    color: white !important;
+}
